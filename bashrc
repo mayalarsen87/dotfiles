@@ -12,7 +12,7 @@ shopt -s histappend
 shopt -s checkwinsize
 
 export EDITOR=vim
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
 
 # prompt: user@host cwd (git branch) $
 parse_git_branch() {
@@ -32,5 +32,10 @@ alias gp='git pull'
 alias py='python3'
 alias venv='python3 -m venv .venv && source .venv/bin/activate'
 alias serve='python3 -m http.server'
+
+# pyenv if present
+if command -v pyenv >/dev/null 2>&1; then
+    eval "$(pyenv init -)"
+fi
 
 [ -f ~/.bashrc.local ] && source ~/.bashrc.local
